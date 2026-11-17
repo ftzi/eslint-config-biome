@@ -1,3 +1,5 @@
+name: Publish
+
 on:
   push:
     branches:
@@ -6,15 +8,25 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # Trusted publishing: npm accepts this workflow's OIDC identity instead of a stored token.
+      # https://docs.npmjs.com/trusted-publishers
+      id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v1
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
         with:
-            bun-version: 1.1.7
+          bun-version: 1.1.7
+      # The publish step runs npm, and trusted publishing needs Node >= 22.14.0 and npm >= 11.5.1.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
       - run: bun install
       - run: bun lint:check
       - run: bun typecheck
       - run: bun test
-      - uses: JS-DevTools/npm-publish@v3
-        with:
-          token: ${{ secrets.NPM_TOKEN }}
+      # Publishes only when package.json has a version that is not on npm yet.
+      - uses: JS-DevTools/npm-publish@v4
