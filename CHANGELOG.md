@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.6.11
+
+- Updated Biome to 2.6.11.
+- Added the rules of the ESLint plugins Biome now covers, such as Vue, Svelte, Astro, Playwright, Vitest, Qwik, Tailwind CSS and HTML ESLint.
+- Fixed the rule names of the Next.js, GraphQL ESLint and mysticatea plugins, whose rules weren't being disabled.
+- Updated `eslint-config-prettier`.
+
 ## 2.1.3
 
 - Updated Biome to 2.1.3.
@@ -64,16 +71,16 @@
 
 - Now relevant [TS Extension rules](https://typescript-eslint.io/rules/#extension-rules) are added automatically to the index.js. These were added:
 
-    ```json
-    "@typescript-eslint/dot-notation": "off",
-    "@typescript-eslint/no-loss-of-precision": "off",
-    "@typescript-eslint/no-dupe-class-members": "off",
-    "@typescript-eslint/default-param-last": "off",
-    "@typescript-eslint/no-useless-constructor": "off",
-    "@typescript-eslint/no-redeclare": "off",
-    ```
+  ```json
+  "@typescript-eslint/dot-notation": "off",
+  "@typescript-eslint/no-loss-of-precision": "off",
+  "@typescript-eslint/no-dupe-class-members": "off",
+  "@typescript-eslint/default-param-last": "off",
+  "@typescript-eslint/no-useless-constructor": "off",
+  "@typescript-eslint/no-redeclare": "off",
+  ```
 
-    Thank you [Nicolas](https://discord.com/channels/1132231889290285117/1132231889911029825/1187781046167666790) for the idea!
+  Thank you [Nicolas](https://discord.com/channels/1132231889290285117/1132231889911029825/1187781046167666790) for the idea!
 - Added an awesome logo to the project ;)
 
 ## 1.2.0

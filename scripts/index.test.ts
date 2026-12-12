@@ -33,10 +33,13 @@ test("index.js has rules from different plugins and includes extra rules", () =>
     "react/no-children-prop",
     "unicorn/no-instanceof-array",
     "simple-import-sort/imports",
+    "@next/next/no-img-element",
+    "@graphql-eslint/no-anonymous-operations",
+    "svelte/button-has-type",
   ]
 
   expect(disabledRules).toEqual(expect.arrayContaining(rulesToCheck))
-  expect(disabledRules.length).toBeGreaterThan(150) // 165 last time
+  expect(disabledRules.length).toBeGreaterThan(900) // 999 last time
 })
 
 test("TS extensions should be added to index.js", () => {

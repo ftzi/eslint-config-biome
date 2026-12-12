@@ -26,7 +26,7 @@ export const getTsExtensionsForRules = (
   )
 }
 
-/** The Biome docs has some rules just under the Typescript table, but we also need to disable the JS base rules. */
+/** The Biome docs have some rules just under the TypeScript table, but we also need to disable the JS base rules. */
 export const getJsBaseRules = (allRules: Array<string>): Array<string> => {
   const jsGlob = new Bun.Glob("*.js")
   const jsRules = [

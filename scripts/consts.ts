@@ -8,7 +8,7 @@ export const filenames = {
 export const rootPath = path.resolve(__dirname, "..")
 
 /**
- * Some ESLint rules are already taken care by Biome but it's not specified from the used sources of information that they do.
+ * Some ESLint rules are already taken care of by Biome but it's not specified from the used sources of information that they do.
  * So we manually disable them here.
  */
 export const extraRulesToDisable = [

@@ -3,7 +3,7 @@
  *
  * Origin: https://github.com/ftzi/eslint-config-biome/issues/5#issuecomment-2399547365
  * Rules Metadata: https://biomejs.dev/metadata/rules.json
- * Json Schema: https://biomejs.dev/metadata/schema.json
+ * JSON Schema: https://biomejs.dev/metadata/schema.json
  * Tool to TS type, then requires manual changes: https://transform.tools/json-schema-to-typescript
  * Helper: https://10015.io/tools/json-tree-viewer
  */
@@ -48,30 +48,80 @@ const RulesMetadataSchema = z.object({
 // Update RuleMetadata to match the new Zod schema
 type RuleMetadata = z.infer<typeof RuleSchema>
 
+/**
+ * The ESLint plugin namespace of each Biome rule source, as Biome itself names it in `RuleSource::namespace`:
+ * https://github.com/biomejs/biome/blob/main/crates/biome_analyze/src/rule.rs
+ */
 const ruleSourceToPrefix: Record<string, string> = {
   eslint: "",
-  eslintGraphql: "graphql/",
+  eslintAstro: "astro/",
+  eslintBarrelFiles: "barrel-files/",
+  eslintBetterTailwindcss: "better-tailwindcss/",
+  eslintConvex: "@convex-dev/",
+  eslintCss: "css/",
+  eslintDrizzle: "drizzle/",
+  eslintE18e: "e18e/",
+  eslintGraphql: "@graphql-eslint/",
   eslintImport: "import/",
   eslintImportAccess: "import-access/",
   eslintJest: "jest/",
+  eslintJsDoc: "jsdoc/",
+  eslintJson: "json/",
   eslintJsxA11y: "jsx-a11y/",
+  eslintMarkdown: "markdown/",
+  eslintMysticatea: "@mysticatea/",
+  eslintN: "n/",
+  eslintNext: "@next/next/",
+  eslintNoSecrets: "no-secrets/",
+  eslintPackageJson: "package-json/",
+  eslintPackageJsonDependencies: "package-json-dependencies/",
+  eslintPerfectionist: "perfectionist/",
+  eslintPlaywright: "playwright/",
+  eslintPromise: "promise/",
+  eslintQwik: "qwik/",
   eslintReact: "react/",
+  eslintReactDom: "react-dom/",
   eslintReactHooks: "react-hooks/",
+  eslintReactJsx: "react-jsx/",
+  eslintReactNamingConvention: "react-naming-convention/",
+  eslintReactNative: "@react-native/",
+  eslintReactNativeIntellicode: "react-native/",
+  eslintReactPreferFunctionComponent: "react-prefer-function-component/",
   eslintReactRefresh: "react-refresh/",
+  eslintReactRsc: "react-rsc/",
+  eslintReactX: "react-x/",
+  eslintReactXyz: "@eslint-react/",
+  eslintRegexp: "regexp/",
+  eslintShadcn: "shadcn/",
   eslintSolid: "solid/",
   eslintSonarJs: "sonarjs/",
-  eslintStylistic: "stylistic/",
+  eslintStylistic: "@stylistic/",
+  eslintSvelte: "svelte/",
+  eslintTailwindcss: "tailwindcss/",
+  eslintTanstackQuery: "@tanstack/query/",
+  eslintTurbo: "turbo/",
   eslintTypeScript: "@typescript-eslint/",
+  eslintTypescriptSortKeys: "typescript-sort-keys/",
   eslintUnicorn: "unicorn/",
   eslintUnusedImports: "unused-imports/",
-  eslintMysticatea: "@eslint-community/eslint-plugin-mysticatea/",
-  eslintBarrelFiles: "barrel-files/",
-  eslintN: "n/",
-  eslintNext: "@next/eslint-plugin-next/",
-  eslintNoSecrets: "no-secrets/",
+  eslintVitest: "vitest/",
+  eslintVueJs: "vue/",
+  eslintYml: "yml/",
+  htmlEslint: "@html-eslint/",
 }
 
-const skippedRulesSources = new Set<string>()
+/** Rule sources from linters other than ESLint, so there is no ESLint rule to disable. */
+const nonEslintRuleSources = new Set([
+  "clippy",
+  "denoLint",
+  "graphqlSchemaLinter",
+  "markdownLint",
+  "oxc",
+  "sherif",
+  "sortPackageJson",
+  "stylelint",
+  "stylelintScss",
+])
 
 const usedRulesSources = new Set<string>()
 
@@ -82,9 +132,12 @@ const getEslintRulePrefix = (
   const rulePrefix = ruleSourceToPrefix[ruleSource]
 
   if (rulePrefix === undefined) {
-    skippedRulesSources.add(ruleSource)
+    if (nonEslintRuleSources.has(ruleSource)) return undefined
 
-    return undefined
+    // A new Biome release added a rule source. Failing here keeps its rules from being silently left out.
+    throw new Error(
+      `Unknown Biome rule source "${ruleSource}". Add its ESLint plugin namespace to ruleSourceToPrefix, or add it to nonEslintRuleSources if it is not an ESLint plugin.`,
+    )
   }
 
   usedRulesSources.add(ruleSource)
@@ -142,12 +195,6 @@ export const getRulesFromJsonMetadata = async (): Promise<Array<string>> => {
       if (ruleToDisable) rulesToDisable.push(ruleToDisable)
     })
   })
-
-  console.warn(
-    "Skipped the following rule sources:",
-    [...skippedRulesSources.values()].sort(),
-    "Expected: clippy, stylelint.",
-  )
 
   console.info(
     "Used the following rule sources:",

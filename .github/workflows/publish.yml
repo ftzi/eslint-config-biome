@@ -17,14 +17,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.1.7
       # The publish step runs npm, and trusted publishing needs Node >= 22.14.0 and npm >= 11.5.1.
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           package-manager-cache: false
-      - run: bun install
+      - run: bun install --frozen-lockfile
       - run: bun lint:check
       - run: bun typecheck
       - run: bun test

@@ -1,8 +1,9 @@
 {
   "name": "eslint-config-biome",
-  "version": "2.1.3",
+  "version": "2.6.11",
   "description": "Disables ESLint rules that have a recommended and equivalent Biome rule",
   "main": "index.js",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "bun --watch run scripts/index.ts",
     "lint": "biome check --unsafe --fix",
@@ -35,12 +36,12 @@
   ],
   "repository": "ftzi/eslint-config-biome",
   "devDependencies": {
-    "@biomejs/biome": "^2.1.1",
-    "@sindresorhus/tsconfig": "^7.0.0",
-    "@types/bun": "^1.2.18",
+    "@biomejs/biome": "^2.6.11",
+    "@sindresorhus/tsconfig": "^8.1.0",
+    "@types/bun": "^1.4.5",
     "eslint-config-gev": "4.9.1",
     "husky": "^9.1.7",
-    "typescript": "^5.8.3",
-    "zod": "^4.0.5"
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
   }
 }
