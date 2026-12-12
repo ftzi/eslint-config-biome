@@ -28,3 +28,5 @@ jobs:
       - run: bun test
       # Publishes only when package.json has a version that is not on npm yet.
       - uses: JS-DevTools/npm-publish@v4
+        env:
+          NPM_CONFIG_LOGLEVEL: verbose
