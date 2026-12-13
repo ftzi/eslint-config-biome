@@ -6,7 +6,7 @@
 # eslint-config-biome
 
 [![npm](https://img.shields.io/npm/v/eslint-config-biome)](https://www.npmjs.com/package/eslint-config-biome)
-[![npm](https://img.shields.io/endpoint?url=https://npm-lifetime-downloads.squiredog.workers.dev/eslint-config-biome)](https://www.npmjs.com/package/eslint-config-biome)
+[![npm](https://img.shields.io/endpoint?url=https://npm-lifetime-downloads.ftzi.workers.dev/eslint-config-biome)](https://www.npmjs.com/package/eslint-config-biome)
 
 <h4>
 
