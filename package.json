@@ -8,7 +8,7 @@
     "dev": "bun --watch run scripts/index.ts",
     "lint": "biome check --unsafe --fix",
     "lint:check": "biome check --unsafe",
-    "pre-commit": "bun lint && bun typecheck && bun test && git add -A",
+    "pre-commit": "bun lint:check && bun typecheck && bun test",
     "prepare": "husky",
     "start": "bun i && bun run scripts/index.ts && bun lint",
     "test:watch": "bun test --watch",
@@ -19,7 +19,8 @@
   },
   "files": [
     "index.js",
-    "eslint-config-prettier.js"
+    "eslint-config-prettier.js",
+    "ATTRIBUTION.md"
   ],
   "license": "MIT",
   "keywords": [
