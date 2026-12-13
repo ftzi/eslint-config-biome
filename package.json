@@ -1,6 +1,6 @@
 {
   "name": "eslint-config-biome",
-  "version": "2.6.11",
+  "version": "2.6.12",
   "description": "Disables ESLint rules that have a recommended and equivalent Biome rule",
   "main": "index.js",
   "packageManager": "bun@1.4.5",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.12
+
+- Updated the downloads badge in the README.
+
 ## 2.6.11
 
 - Updated Biome to 2.6.11.
